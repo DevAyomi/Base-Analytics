@@ -18,6 +18,12 @@ initDb();
 app.use(require('cors')()); 
 app.use(express.json());
 
+// Request Logger
+app.use((req, res, next) => {
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+  next();
+});
+
 // Routes
 app.use('/api/portfolio', portfolioRoutes);
 app.use('/api/auth', authRoutes);
